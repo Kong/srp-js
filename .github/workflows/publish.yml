@@ -33,9 +33,11 @@ jobs:
           node-version: ${{ matrix.node-version }}
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false  # never use caching in release builds
+      - name: Verify tag matches package version
+        run: test "v$(jq -r .version package.json)" = "${GITHUB_REF_NAME}"
       - name: Install
         run: npm ci
       - name: Build
         run: npm run build
       - name: Publish Package
-        run: npm publish --access public
+        run: npm publish --access public --tag latest
