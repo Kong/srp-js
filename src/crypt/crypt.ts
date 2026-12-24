@@ -414,7 +414,7 @@ export function encryptAESBuffer(jwkOrKey: string | JsonWebKey, buff: Buffer, ad
     iv,
     tagLength: AES_GCM_TAG_BITS,
   });
-  cipher.update(forge.util.createBuffer(buff));
+  cipher.update(forge.util.createBuffer(Buffer.from(buff)));
   cipher.finish();
   return {
     iv: forge.util.bytesToHex(iv),

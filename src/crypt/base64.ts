@@ -19,7 +19,7 @@ export async function encodeBase64(data: Uint8Array): Promise<string> {
       }
     }
     reader.onerror = reject;
-    reader.readAsDataURL(new Blob([data]));
+    reader.readAsDataURL(new Blob([data.slice()]));
   });
 
   const dataAt = dataUri.indexOf(',');
